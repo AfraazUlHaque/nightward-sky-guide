@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightward sky guide</title>
+<meta name="claude:search" content="A stargazing website with a live sky chart you can set to your city and time, tonight's moon phase, a 2027 calendar of meteor showers, eclipses and planets, and beginner constellation guides. Includes a red light mode for night use. A planetarium-style guide for astronomy fans.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <strong>Nightward</strong>
+  <a href="#today">Today</a><a href="#launch-s">Launches</a><a href="#tonight">Sky map</a><a href="#planner">Best tonight</a><a href="#journal">Journal</a><a href="#moon-s">Moon</a><a href="#calendar">2027 calendar</a><a href="#news-s">News</a><a href="#facts-s">Facts</a><a href="#agency-s">NASA &amp; ISRO</a><a href="#learn">Constellations</a><a href="#solar">Planets</a><a href="#deep">Deep sky</a><a href="#stars">Stars</a><a href="#history">Space history</a><a href="#quiz">Quiz</a><a href="#start">Start here</a>
+  <button id="red" aria-pressed="false">Red light</button>
+</nav>
+
+<section id="today">
+  <h2>Today on Nightward</h2>
+  <div class="cards">
+    <div class="card"><small>Fact of the day</small><p id="d-fact"></p></div>
+    <div class="card"><small>Tonight’s challenge</small><p id="d-challenge"></p></div>
+    <div class="card"><small>Next sky event</small><p id="d-event"></p></div>
+  </div>
+</section>
+
+<section id="tonight">
+  <h1>Step outside and look up</h1>
+  <p class="dim">This is tonight’s sky for your city. Stand inside it in 3D, or switch to the flat map and hold it above your head.</p>
+  <div class="sky">
+    <div>
+    <div class="filters" style="margin:0 0 12px"><button id="v3" aria-pressed="true">3D view</button><button id="v2" aria-pressed="false">Flat map</button></div>
+    <canvas id="dome" tabindex="0" role="img" aria-label="3D view of the night sky. Drag or use the arrow keys to look around."></canvas>
+    <p class="dim" id="hint">Drag to look around. Scroll to zoom. Tap a star to name it.</p>
+    <canvas id="chart" hidden role="img" aria-label="Map of the visible night sky"></canvas>
+    </div>
+    <div class="controls">
+      <label>City<select id="city"></select></label>
+      <label>Date<input type="date" id="date"></label>
+      <label>Local time: <span id="clock"></span><input type="range" id="time" min="0" max="1439" step="10"></label>
+      <button id="tonightbtn">Tonight at 9 pm</button>
+      <button id="now">Show right now</button>
+      <label style="flex-direction:row;align-items:center"><input type="checkbox" id="lines" checked> Constellation lines</label>
+      <div id="info" aria-live="polite"></div>
+      <div><h3>Planets at this time</h3><ul id="up"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="planner" class="two">
+  <div>
+    <h2>Best tonight</h2>
+    <p class="dim">Targets ranked by how high they climb in a dark sky. Bright moonlight lowers the score of faint objects. Uses the city and date chosen above.</p>
+    <ul id="plan"></ul>
+  </div>
+  <div id="altchart"></div>
+</section>
+
+<section id="journal">
+  <h2>Observation journal</h2>
+  <p class="dim">Note what you saw. Entries stay in this browser only.</p>
+  <form id="journalform">
+    <input id="j-object" required placeholder="What did you see?" aria-label="Object">
+    <input id="j-date" type="date" required aria-label="Date seen">
+    <input id="j-notes" placeholder="Notes" aria-label="Notes">
+    <button>Add entry</button>
+  </form>
+  <p id="j-status" class="dim" aria-live="polite"></p>
+  <ul id="entries"></ul>
+</section>
+
+<section id="moon-s" class="two">
+  <div>
+    <h2>The moon</h2>
+    <canvas id="moon" width="400" height="400" role="img" aria-label="Moon phase"></canvas>
+    <h3 id="phase"></h3>
+    <p class="dim" id="moontext"></p>
+  </div>
+  <div id="calendar">
+    <h2>2027 sky calendar</h2>
+    <p class="dim">Dates can shift by a day with your time zone. Moonlight is estimated for each night.</p>
+    <div class="filters" id="filters"></div>
+    <ul class="events" id="events"></ul>
+  </div>
+</section>
+
+<section id="news-s">
+  <h2>Space news</h2>
+  <p class="dim" id="newsdate"></p>
+  <div class="cards" id="news"></div>
+  <h3 style="margin-top:32px">Live updates</h3>
+  <p class="dim" id="livestatus" aria-live="polite">Loading headlines…</p>
+  <div class="cards" id="live"></div>
+</section>
+
+<section id="launch-s">
+  <h2>Next rocket launches</h2>
+  <p class="dim" id="launchstatus" aria-live="polite">Loading launches…</p>
+  <div class="cards" id="launches"></div>
+</section>
+
+<section id="facts-s">
+  <h2>Amazing space facts</h2>
+  <div class="cards" id="facts"></div>
+</section>
+
+<section id="agency-s">
+  <h2>NASA and ISRO through the years</h2>
+  <div class="cards" id="agencies"></div>
+</section>
+
+<section id="learn">
+  <h2>Five shapes to learn first</h2>
+  <p class="dim">Once you know these, you can find your way to almost everything else.</p>
+  <div class="cards">
+    <div class="card"><h3>Orion</h3><p>Three stars in a row make the belt. Red Betelgeuse sits above, blue Rigel below. Best December to March.</p></div>
+    <div class="card"><h3>Big Dipper</h3><p>The two stars at the end of the bowl point to Polaris, which marks north. Best March to June.</p></div>
+    <div class="card"><h3>Cassiopeia</h3><p>A bright W on the opposite side of Polaris from the Dipper. Best September to January.</p></div>
+    <div class="card"><h3>Scorpius</h3><p>A long hooked tail with orange Antares at its heart. Best June to August.</p></div>
+    <div class="card"><h3>Summer Triangle</h3><p>Vega, Deneb and Altair. From a dark site the Milky Way runs through it. Best July to October.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>Your first night out</h2>
+  <ol>
+    <li>Pick a night near new moon and get away from streetlights.</li>
+    <li>Give your eyes 20 minutes in the dark. Use red light only, so you keep your night vision.</li>
+    <li>Start with your eyes, then binoculars (7×50 or 10×50). Buy a telescope after you know your way around.</li>
+    <li>Write down what you saw, with the date, time and place.</li>
+    <li>Never look at the Sun, or a solar eclipse, without certified eclipse glasses or a proper solar filter.</li>
+  </ol>
+</section>
+<section id="solar">
+  <h2>The planets</h2>
+  <p class="dim">Eight worlds circle the Sun. Five are easy to see without a telescope.</p>
+  <div class="scroll"><table><tr><th>Planet</th><th>Width (km)</th><th>From the Sun (million km)</th><th>One year</th><th>Known moons</th><th>Look for</th></tr><tr><td>Mercury</td><td>4,879</td><td>58</td><td>88 days</td><td>0</td><td>Low in twilight</td></tr><tr><td>Venus</td><td>12,104</td><td>108</td><td>225 days</td><td>0</td><td>Brilliant white, near dawn or dusk</td></tr><tr><td>Earth</td><td>12,756</td><td>150</td><td>365 days</td><td>1</td><td>You are on it</td></tr><tr><td>Mars</td><td>6,792</td><td>228</td><td>687 days</td><td>2</td><td>Steady orange point</td></tr><tr><td>Jupiter</td><td>142,984</td><td>778</td><td>12 years</td><td>more than 90</td><td>Bright cream light</td></tr><tr><td>Saturn</td><td>120,536</td><td>1,430</td><td>29 years</td><td>more than 270</td><td>Yellowish; rings in a small telescope</td></tr><tr><td>Uranus</td><td>51,118</td><td>2,870</td><td>84 years</td><td>more than 25</td><td>Binoculars, dark sky</td></tr><tr><td>Neptune</td><td>49,528</td><td>4,500</td><td>165 years</td><td>16</td><td>Telescope only</td></tr></table></div>
+</section>
+
+<section id="deep">
+  <h2>Deep sky treasures</h2>
+  <p class="dim">Faint objects beyond the planets. Try them on moonless nights.</p>
+  <div class="cards"><div class="card"><h3>Pleiades (M45)</h3><p>A tight cluster in Taurus. Most eyes pick out six stars. About 440 light years away.</p></div><div class="card"><h3>Orion Nebula (M42)</h3><p>A cloud where stars are forming, in the sword below Orion’s belt. Visible in binoculars.</p></div><div class="card"><h3>Andromeda Galaxy (M31)</h3><p>The farthest thing most people can see by eye: about 2.5 million light years.</p></div><div class="card"><h3>Hercules Cluster (M13)</h3><p>Hundreds of thousands of old stars packed into a ball. A fuzzy spot in binoculars.</p></div><div class="card"><h3>Jewel Box (NGC 4755)</h3><p>A small colourful cluster beside the Southern Cross.</p></div><div class="card"><h3>The Milky Way</h3><p>Our own galaxy seen from inside. Brightest toward Sagittarius.</p></div></div>
+</section>
+
+<section id="stars">
+  <h2>How stars live</h2>
+  <p class="dim">A star’s colour shows its surface temperature, and its mass decides how it ends.</p>
+  <div class="scroll"><table><tr><th>Colour</th><th>Surface temperature</th><th>Example</th></tr><tr><td>Blue</td><td>over 10,000 K</td><td>Rigel</td></tr><tr><td>White</td><td>7,500 to 10,000 K</td><td>Sirius, Vega</td></tr><tr><td>Yellow-white</td><td>6,000 to 7,500 K</td><td>Procyon</td></tr><tr><td>Yellow</td><td>5,200 to 6,000 K</td><td>The Sun</td></tr><tr><td>Orange</td><td>3,700 to 5,200 K</td><td>Arcturus</td></tr><tr><td>Red</td><td>under 3,700 K</td><td>Betelgeuse, Antares</td></tr></table></div><div class="cards"><div class="card"><h3>Birth</h3><p>A cold cloud of gas collapses under its own gravity until the centre is hot enough to fuse hydrogen.</p></div><div class="card"><h3>Main life</h3><p>Hydrogen turns to helium. The Sun is about halfway through roughly 10 billion years of this.</p></div><div class="card"><h3>Sun-sized ending</h3><p>It swells into a red giant, sheds its outer layers and leaves a white dwarf.</p></div><div class="card"><h3>Massive ending</h3><p>It explodes as a supernova and leaves a neutron star or a black hole.</p></div></div>
+</section>
+
+<section id="history">
+  <h2>Space history</h2>
+  <p class="dim">Milestones in how we left home.</p>
+  <dl><dt>1610</dt><dd>Galileo reports four moons circling Jupiter.</dd><dt>1957</dt><dd>Sputnik 1 becomes the first artificial satellite.</dd><dt>1961</dt><dd>Yuri Gagarin is the first person in space.</dd><dt>1969</dt><dd>Apollo 11 lands the first people on the Moon.</dd><dt>1977</dt><dd>Voyagers 1 and 2 launch. Both are now in interstellar space.</dd><dt>1990</dt><dd>The Hubble Space Telescope reaches orbit.</dd><dt>2000</dt><dd>Crews begin living on the International Space Station without a break.</dd><dt>2019</dt><dd>The Event Horizon Telescope releases the first image of a black hole’s shadow.</dd><dt>2021</dt><dd>The James Webb Space Telescope launches.</dd><dt>2023</dt><dd>India’s Chandrayaan-3 lands near the Moon’s south pole.</dd><dt>2026</dt><dd>Artemis II carries four astronauts around the Moon.</dd></dl>
+</section>
+
+<section id="quiz">
+  <h2>Test yourself</h2>
+  <p class="dim">Eight quick questions.</p>
+  <h3 id="q"></h3><div id="opts"></div><p id="fb" aria-live="polite"></p><button id="next">Next question</button>
+</section>
+
+<section id="words">
+  <h2>Words stargazers use</h2>
+  <p class="dim">A short glossary.</p>
+  <dl><dt>Magnitude</dt><dd>A brightness scale where lower numbers are brighter.</dd><dt>Light year</dt><dd>The distance light travels in a year, about 9.46 trillion km.</dd><dt>Opposition</dt><dd>When a planet is opposite the Sun in our sky, so it is up all night.</dd><dt>Zenith</dt><dd>The point straight above you: the centre of the sky map.</dd><dt>Ecliptic</dt><dd>The path the Sun, Moon and planets follow across the sky.</dd><dt>Seeing</dt><dd>How steady the air is. Good seeing means sharp views.</dd></dl>
+</section>
+
+<footer>Star and planet positions are approximate and meant for finding your way by eye. Moon counts grow as new ones are found.</footer>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

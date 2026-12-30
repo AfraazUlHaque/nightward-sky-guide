@@ -1,0 +1,10 @@
+{
+  "name": "nightward-sky-guide",
+  "version": "1.0.0",
+  "description": "Interactive stargazing guide with a 3D sky, night planner and observation journal",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test"
+  }
+}
